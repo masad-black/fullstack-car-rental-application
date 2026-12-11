@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #5937e0;
+  --color-accent: #ff9e0c;
+  --color-surface: #fafafa;
+  --color-placeholder: #6c757d;
+
+  --font-sans: var(--next-font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--next-font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* The design sets text at the font's normal line height; set leading-* explicitly where it differs. */
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+  line-height: normal;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

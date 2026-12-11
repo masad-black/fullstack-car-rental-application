@@ -1,0 +1,46 @@
+# dependencies (any folder: frontend, backend, ...)
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# env files (any folder) - keep example files committable
+.env
+.env.*
+!.env.example
+
+# testing
+coverage/
+
+# next.js (frontend)
+/frontend/.next/
+/frontend/out/
+/frontend/next-env.d.ts
+
+# production
+/frontend/build
+/backend/build
+/backend/dist
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# graphifty
+/graphify-out
