@@ -1,14 +1,18 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CarListSection, cars, formatPrice, type Car } from "@/shared/car";
 import { Container } from "@/shared/ui/Container";
+import { AvailabilityNotice, AvailabilityNoticeSkeleton } from "./AvailabilityNotice";
 import { CarEquipment } from "./CarEquipment";
 import { CarGallery } from "./CarGallery";
 import { getCarSpecs } from "./carSpecs";
+import { getCarReviews } from "./reviews/reviews";
+import { ReviewsSection } from "./reviews/ReviewsSection";
 import { TechnicalSpecs } from "./TechnicalSpecs";
 
 const otherCarsCount = 6;
 
-/** One car's page: photos, price and specs, then a few other cars to choose from. */
+/** One car's page: photos, price and specs, its reviews, then a few other cars to choose from. */
 export function CarDetailsPage({ car }: { car: Car }) {
   const specs = getCarSpecs(car);
   const otherCars = cars.filter((other) => other.id !== car.id).slice(0, otherCarsCount);
@@ -28,6 +32,9 @@ export function CarDetailsPage({ car }: { car: Car }) {
               </span>
               <span className="text-base text-black/60">/ day</span>
             </p>
+            <Suspense fallback={<AvailabilityNoticeSkeleton />}>
+              <AvailabilityNotice carId={car.id} />
+            </Suspense>
           </div>
           <CarGallery car={car} />
         </div>
@@ -43,6 +50,12 @@ export function CarDetailsPage({ car }: { car: Car }) {
           <CarEquipment items={specs.equipment} />
         </div>
       </Container>
+
+      <ReviewsSection
+        carId={car.id}
+        carName={`${car.make} ${car.bodyType}`}
+        initialReviews={getCarReviews(car.id)}
+      />
 
       <CarListSection id="other-cars" title="Other cars" cars={otherCars} />
     </main>

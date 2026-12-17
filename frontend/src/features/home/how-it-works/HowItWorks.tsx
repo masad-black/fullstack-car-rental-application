@@ -27,7 +27,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="details" aria-label="How renting works">
+    <section aria-label="How renting works">
       <Container className="py-[60px]">
         <div className="flex flex-col items-center gap-12 xl:flex-row xl:gap-[110px] xl:pl-[86px]">
           <div className="relative aspect-[550/549] w-full max-w-[550px] shrink-0 overflow-hidden rounded-[20px]">

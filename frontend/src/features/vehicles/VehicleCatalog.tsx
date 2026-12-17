@@ -2,15 +2,19 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { CarCard, type Car } from "@/shared/car";
+import type { Car, UnavailabilityByCar } from "@/shared/car";
+// Imported by path: the barrel also exports server-only code that must stay out of this client bundle.
+import { CarCard } from "@/shared/car/CarCard";
 import { filterByGroup, vehicleGroups, type VehicleGroupId } from "./vehicleGroups";
 
 type VehicleCatalogProps = {
   cars: readonly Car[];
+  /** Today's blocked periods by car id. Leave out while loading; the cards then show no badge. */
+  unavailabilityByCar?: UnavailabilityByCar;
 };
 
 /** Vehicle group buttons and the cars in the selected group. */
-export function VehicleCatalog({ cars }: VehicleCatalogProps) {
+export function VehicleCatalog({ cars, unavailabilityByCar }: VehicleCatalogProps) {
   const [selectedGroupId, setSelectedGroupId] = useState<VehicleGroupId>("all");
   const selectedGroup = vehicleGroups.find((group) => group.id === selectedGroupId) ?? vehicleGroups[0];
   const visibleCars = filterByGroup(cars, selectedGroupId);
@@ -46,9 +50,13 @@ export function VehicleCatalog({ cars }: VehicleCatalogProps) {
       </p>
 
       {visibleCars.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 max-[769px]:gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visibleCars.map((car) => (
-            <CarCard key={car.id} car={car} />
+            <CarCard
+              key={car.id}
+              car={car}
+              unavailability={unavailabilityByCar && (unavailabilityByCar[car.id] ?? null)}
+            />
           ))}
         </div>
       ) : (

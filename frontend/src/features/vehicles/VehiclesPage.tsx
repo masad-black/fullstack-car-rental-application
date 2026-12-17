@@ -1,7 +1,15 @@
+import { Suspense } from "react";
 import { cars } from "@/shared/car";
+import { getUnavailabilityByCar } from "@/shared/car/server";
 import { Container } from "@/shared/ui/Container";
 import { BrandLogos } from "@/shared/ui/BrandLogos";
 import { VehicleCatalog } from "./VehicleCatalog";
+
+/** The catalog with today's availability, read at request time. */
+async function VehicleCatalogWithAvailability() {
+  const unavailabilityByCar = await getUnavailabilityByCar();
+  return <VehicleCatalog cars={cars} unavailabilityByCar={unavailabilityByCar} />;
+}
 
 /** The Vehicles page: vehicle groups with their cars, then the brands we rent. */
 export function VehiclesPage() {
@@ -15,7 +23,9 @@ export function VehiclesPage() {
           >
             Select a vehicle group
           </h1>
-          <VehicleCatalog cars={cars} />
+          <Suspense fallback={<VehicleCatalog cars={cars} />}>
+            <VehicleCatalogWithAvailability />
+          </Suspense>
         </Container>
       </section>
       <BrandLogos />

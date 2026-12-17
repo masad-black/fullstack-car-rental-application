@@ -4,17 +4,13 @@ export type NavItem = { label: string; href: string };
 export const navigationItems: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Vehicles", href: "/vehicles" },
-  { label: "Details", href: "/#details" },
+  { label: "Stores", href: "/stores" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-/**
- * A page link is active on its own route and the pages under it (Vehicles on /vehicles/mercedes-sedan).
- * Links to a section of a page (with `#`) never are.
- */
+/** A link is active on its own route and the pages under it (Vehicles on /vehicles/mercedes-sedan). */
 export function isActiveNavItem(item: NavItem, pathname: string): boolean {
-  if (item.href.includes("#")) return false;
   if (item.href === "/") return pathname === "/";
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }

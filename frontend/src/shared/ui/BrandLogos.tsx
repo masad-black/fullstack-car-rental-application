@@ -36,13 +36,14 @@ export function BrandLogos() {
   return (
     <section aria-labelledby="brands-title">
       <Container className="py-[60px]">
-        <div className="rounded-[40px] bg-surface px-6 py-10 sm:px-10 sm:py-[60px]">
+        <div className="rounded-[40px] bg-surface px-6 py-8 max-sm:rounded-3xl sm:px-10 sm:py-10 lg:py-[60px]">
           <h2 id="brands-title" className="sr-only">
             Car brands we rent
           </h2>
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:justify-between lg:gap-x-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 max-sm:gap-x-6 max-sm:gap-y-5 lg:justify-between lg:gap-x-6">
             {logos.map((logo) => (
-              <li key={logo.name} className="flex shrink-0 items-center">
+              // Below lg the logos are scaled down; zoom (unlike scale) also shrinks the space each one takes.
+              <li key={logo.name} className="flex shrink-0 items-center max-lg:[zoom:0.7] max-sm:[zoom:0.55]">
                 {logo.src ? (
                   <Image src={logo.src} alt={logo.name} width={logo.width} height={logo.height} />
                 ) : (

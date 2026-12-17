@@ -14,16 +14,17 @@ export function Hero({ bookingForm }: HeroProps) {
     <section id="home" aria-labelledby="hero-title">
       <Container>
         <div className="relative isolate overflow-hidden rounded-[40px] bg-brand px-6 py-10 sm:px-10 sm:py-14 lg:py-10 xl:min-h-[660px] xl:px-[72px] xl:py-[78.5px]">
-          {/* Tire-track texture, exported from the design at the panel's full size. */}
+          {/* Tire-track texture, exported from the design at the panel's full size (660px, rounded corners baked in).
+              Below xl the panel is taller than the image, so its bottom fades out to hide the corners. */}
           <Image
             src={heroTracksImage}
             alt=""
             width={1296}
             height={660}
-            className="pointer-events-none absolute top-0 left-0 -z-10 h-[660px] w-[1296px] max-w-none rounded-[40px]"
+            className="pointer-events-none absolute top-0 left-0 -z-10 h-[660px] w-[1296px] max-w-none max-xl:[mask-image:linear-gradient(to_bottom,black_70%,transparent_92%)] xl:rounded-[40px]"
           />
 
-          <div className="flex flex-col gap-10 xl:flex-row xl:gap-11">
+          <div className="flex flex-col gap-10 max-[769px]:gap-6 xl:flex-row xl:gap-11">
             <div className="relative z-10 flex flex-col items-start xl:max-w-[686px] xl:flex-1 xl:pt-[90px]">
               <h1
                 id="hero-title"
@@ -44,7 +45,9 @@ export function Hero({ bookingForm }: HeroProps) {
               </a>
             </div>
 
-            <div className="relative mx-auto aspect-[698/418] w-full max-w-[698px] overflow-hidden lg:-mt-28 lg:-mb-16 xl:absolute xl:top-[243px] xl:left-[344.5px] xl:m-0 xl:w-[698px]">
+            {/* The photo has empty space above and below the car; at 768px and below the negative margins
+                (a share of the width, so they scale with the photo) pull the text and form closer. */}
+            <div className="relative mx-auto aspect-[698/418] w-full max-w-[698px] overflow-hidden max-[769px]:-mt-[6%] max-[769px]:-mb-[8%] lg:-mt-28 lg:-mb-16 xl:absolute xl:top-[243px] xl:left-[344.5px] xl:m-0 xl:w-[698px]">
               <span className="absolute top-[-12.93%] left-[-11.18%] h-[125.86%] w-[121.61%]">
                 <Image
                   src={heroCarImage}
